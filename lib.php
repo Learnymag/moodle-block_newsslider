@@ -158,7 +158,7 @@ function block_newsslider_populate_settings(admin_settingpage $page) {
             get_string('newsimages', 'block_newsslider') . " $i",
             get_string('newsimagesdesc', 'block_newsslider'),
             "newsimage{$idx}", 0,
-            // Raster formats only : the "image" group includes SVG (SAST L-069010).
+            // Raster formats only : the "image" group includes SVG.
             [
                 'maxfiles'       => 5,
                 'accepted_types' => \block_newsslider\local\news_loader::IMAGE_EXTENSIONS,
@@ -213,7 +213,7 @@ function block_newsslider_pluginfile($course, $cm, $context, $filearea, $args, $
     // Require at least a valid session (non-guest) to view images.
     require_login();
 
-    // The image of a news item the user may not see is not served either (SAST L-069012) :
+    // The image of a news item the user may not see is not served either :
     // same test as the block and the "all news" page. The regex above bounds the index to 1-6.
     if (!\block_newsslider\local\news_loader::is_news_visible((int)substr($filearea, -2))) {
         return false;
@@ -233,7 +233,7 @@ function block_newsslider_pluginfile($course, $cm, $context, $filearea, $args, $
 
     // Cache images for 1 day, in the browser only : the answer now depends on the user's
     // targeting, so no shared cache may keep it. Anything but a raster image (an SVG stored
-    // before 0.6.1) is sent as a download, never inline under the site origin (SAST L-069010).
+    // before 0.6.1) is sent as a download, never inline under the site origin.
     $forcedownload = !\block_newsslider\local\news_loader::is_servable_image($file);
     send_stored_file($file, DAYSECS, 0, $forcedownload, array_merge($options, ['cacheability' => 'private']));
 }

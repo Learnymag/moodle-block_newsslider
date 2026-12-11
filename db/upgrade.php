@@ -48,7 +48,7 @@ function xmldb_block_newsslider_upgrade($oldversion) {
 
     if ($oldversion < 2026111900) {
 
-        // SAST L-069010 : the news image file managers accepted the "image" group, SVG included.
+        // The news image file managers accepted the "image" group, SVG included.
         // Purge every stored file outside the raster list, so that no SVG is left to serve.
         $fs = get_file_storage();
         $contextid = context_system::instance()->id;

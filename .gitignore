@@ -5,14 +5,14 @@
 # ══════════════════════════════════════════════════════════════════════════════
 
 # Outillage de session Claude Code : scripts de jeu d'essai, sondes jetables,
-# autorisations locales. Voir Dev/CLAUDE.md.
+# autorisations locales. Voir la documentation interne.
 .claude/
 .mcp.json
 .playwright-mcp/
 
 # Notes de travail internes : n'ont rien à faire dans le ZIP déployé chez un client.
 # ⚠ Contrepartie assumée — un clone depuis Azure ne l'a pas. Ce qui doit survivre à un clone
-# va dans Dev/_CONTEXTE/, qui n'est dans aucun dépôt Git.
+# va dans la documentation interne, qui n'est dans aucun dépôt Git.
 CLAUDE.md
 
 # Références internes : maquettes des designers, captures, identifiants.
@@ -44,3 +44,7 @@ styles.scss
 # lib/requirejs.php ne sert pas le .min.js.
 
 # .gitignore lui-même ne s'ignore jamais : sinon il ne peut plus évoluer en équipe.
+
+# Pipeline Azure jamais utilisé, retiré le 2026-12-08 : versionné, il
+# partait dans le ZIP de chaque client. Voir la documentation interne.
+azure-pipelines.yml

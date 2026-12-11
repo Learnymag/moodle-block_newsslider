@@ -50,7 +50,7 @@ class news_loader {
     ];
 
     /**
-     * The extensions the news image file managers accept (SAST L-069010).
+     * The extensions the news image file managers accept.
      *
      * An explicit list of raster formats, never the "image" group, which includes SVG — a
      * document that can carry scripts. The single list: lib.php and the file manager setting
@@ -182,7 +182,7 @@ class news_loader {
      * filter, if any, accepts the user.
      *
      * The single place where the targeting is evaluated. get_items() calls it for the block and
-     * the "all news" page, block_newsslider_pluginfile() for the news images (SAST L-069012) :
+     * the "all news" page, block_newsslider_pluginfile() for the news images :
      * a targeted news item must not be readable through any of the three.
      *
      * @param  int  $i The 1-based news index (1 … 6).
@@ -214,7 +214,7 @@ class news_loader {
         $uservalues    = self::get_user_profile_values();
         $uservalue     = (string)($uservalues[(string)$filterdata['field']] ?? '');
 
-        // Strict comparison (SAST L-069011) : both sides are strings, and a loose one would let
+        // Strict comparison : both sides are strings, and a loose one would let
         // numeric strings such as "1e1" and "10" match.
         return in_array($uservalue, $allowedvalues, true);
     }

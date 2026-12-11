@@ -632,7 +632,7 @@ section[data-block=newsslider].is-narrow #actualitesList.has-media-items {
    À la différence du mode liste, cette section porte une mise en page complète :
    la page sert aussi Academy et YPareo LMS, dont les thèmes ne l'habillent pas.
 
-   Trois choix mesurés sur academy-test3 (thème NEO), le 2026-09-25 :
+   Trois choix mesurés sur le site de recette (thème NEO), le 2026-09-25 :
    - Taille du titre en rem, PAS par une classe h5 : le thème NEO resserre
      l'échelle des titres (h3 16px, h4 et h5 14px, soit la taille du texte), la
      classe n'y aurait rien agrandi. La racine vaut 16px dans les trois produits,

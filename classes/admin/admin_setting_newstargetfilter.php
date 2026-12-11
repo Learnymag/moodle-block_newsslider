@@ -152,7 +152,7 @@ class admin_setting_newstargetfilter extends \admin_setting {
                 'datatype'  => $field->datatype,
                 'values'    => $values,
                 // The user can type this value in their own profile, so the targeting is no
-                // restriction (SAST L-069011, accepted risk : locking the field is the site's
+                // restriction (security audit, accepted risk : locking the field is the site's
                 // choice). Unlocked and not "Not visible" (0) : the edit form offers it,
                 // profile_field_base::is_editable() and edit_field_set_locked().
                 'usereditable' => (int)$field->locked === 0 && (int)$field->visible !== 0,

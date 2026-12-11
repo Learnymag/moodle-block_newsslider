@@ -107,7 +107,7 @@ class admin_setting_configfilesmanager extends \admin_setting {
 
             // The core does not apply "accepted_types" when it saves a draft area, and the
             // upload repository takes it from the client : this is the server-side check.
-            // Anything but a raster image (an SVG above all, SAST L-069010) is dropped.
+            // Anything but a raster image (an SVG above all, security audit) is dropped.
             $fs = get_file_storage();
             $files = $fs->get_area_files($context->id, 'block_newsslider', $this->filearea, $this->itemid, 'id', false);
             foreach ($files as $file) {
